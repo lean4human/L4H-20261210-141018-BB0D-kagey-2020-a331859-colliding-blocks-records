@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula retains ceiling minus one at n = 1 and n = 3. The FORMULA section explicitly lists these as the exceptions to the alternate floor formula.",
+      "clause": "collision-count-definition",
+      "conclusion": "For each admissible n, a331859CollisionCount n gives exactly the integer specified by the source, using a real reciprocal and integer ceiling.",
+      "definitions": "A331859 FORMULA gives the quotient with arctan of the square root of 1/n in the denominator. The ceiling applies to the quotient and one is subtracted afterward.",
+      "dependencies": "The definition uses the Mathlib real constants and functions π, arctan and square root, followed by integer ceiling and subtraction.",
+      "hypotheses": "The starting index is one in the OEIS offset and the README wording. The frictionless elastic setup supplies the physical interpretation of the quoted count.",
+      "nonvacuity": "The positive domain contains n = 1 and n = 2, and the OEIS data gives the corresponding integer outputs 3 and 5.",
+      "quantifiers": "The README defines the count for each positive integer. Lean defines the function on naturals and the target restricts both places where it uses the function to positive arguments.",
+      "scope_and_credit": "Peter Kagey is credited on the OEIS entry containing the quoted formula. The formalization uses the formula as the definition of the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 there is no admissible predecessor. The inequalities allow k = 1 when n > 1, exclude k = 0, and rule out ties with all preceding positions.",
+      "clause": "strict-record-implication",
+      "conclusion": "Each discrepancy index is a strict record. Lean expresses this by a331859CollisionCount k < a331859CollisionCount n for every admissible predecessor.",
+      "definitions": "A121854 is floor(π√n), according to the linked definition. The dossier specifies A331903 as indices whose values strictly exceed all preceding values.",
+      "dependencies": "The Lean body uses the closed count definition, Mathlib integer floor over real arithmetic, and the usual ordering of the natural indices and integer counts.",
+      "hypotheses": "The antecedent is the non-equality of the closed count and the A121854 floor at the same positive n. The conditions on k specify exactly the earlier positions.",
+      "nonvacuity": "The archived data and discrepancy list give n = 2 as a genuine trigger. There a(2) = 5 and floor(π√2) = 4, with k = 1 giving a(1) = 3.",
+      "quantifiers": "The outer quantifier covers all natural n with 1 ≤ n. The inner universal quantifier covers all natural k with 1 ≤ k and k < n.",
+      "scope_and_credit": "The OEIS conjecture paragraph is unsigned. TrureTuring proves the full strict-record implication at the fixed declaration result. The power-of-100 question has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "960cae052ec732ea76dcd9caafc9cb9e7761fc27d25bace4ef41b10c33357ea9",
+  "repository": "lean4human/L4H-20261210-141018-BB0D-kagey-2020-a331859-colliding-blocks-records",
+  "reviewer_operation": "site-review-r4AJ656tQ3mNvHCjbeJvGFwevEIT43qrkPlnpGfRh14",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the collision-count definition and the entire strict-record implication. A331859 OFFSET starts at 1, FORMULA gives the ceiling formula, and COMMENTS compares the values with A121854 and requires membership in A331903. The linked definitions and the archived strict-record interpretation account for every bound and relation in Target.lean. The physical setup gives the interpretation of the formula. The power-of-100 question appears in a separate COMMENTS paragraph.",
+  "source_digest": "27cb9221c4b19cd4a27c5e36105ed951fab404737eba2e28608f798837a958d0",
+  "target_id": "proposition"
+}
