@@ -24,6 +24,30 @@
           "value": "这条猜想断言，碰撞次数与 $\\lfloor\\pi\\sqrt n\\rfloor$ 的每一次差异都出现在碰撞次数创下新纪录的质量处。"
         }
       },
+      "review": {
+        "boundary_cases": "The branch n = 1 admits no k with 1 ≤ k < n. The lower bounds exclude zero. The ceiling minus one retains the source count at n = 1 and n = 3.",
+        "correspondence": {
+          "conclusion": "Every positive discrepancy index n satisfies a(k) < a(n) at every earlier positive k, so n is a strict record.",
+          "correspondence": "The Lean implication encodes the inclusion pointwise. Its outer guards give positivity and membership in the discrepancy set. The consequent expresses strict records.",
+          "definitions": "A331859 uses the ceiling of π divided by arctan of the square root of 1/n, minus one. A121854 is floor of π times the square root of n. A331903 lists strict records.",
+          "hypotheses": "The offset starts at one. A positive index n belongs to the discrepancy set when the closed count differs from A121854 at n. Earlier indices k satisfy 1 ≤ k < n.",
+          "reviewer": "site-review-r4AJ656tQ3mNvHCjbeJvGFwevEIT43qrkPlnpGfRh14",
+          "scope": "The target concerns the closed-form sequence and its strict records. The mechanical derivation of the count and the separate power-of-100 question lie outside this implication.",
+          "source_statement": "A331859 COMMENTS conjectures that the discrepancy indices belong to A331903. FORMULA specifies the collision-count function."
+        },
+        "dependencies": "The target uses Mathlib real square root, arctangent and integer rounding. The OEIS entry gives the count and comparison formulas, and the dossier specifies strict records.",
+        "domains": "The universal indices n and k are natural numbers restricted to positive integers. The formula and approximation use real arithmetic before rounding to integers.",
+        "evidence": {
+          "audit_sha256": "b1b59560f42768a913ff60011758fcd0ae6b9be3fbc878ce9268a24ea825a37e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "960cae052ec732ea76dcd9caafc9cb9e7761fc27d25bace4ef41b10c33357ea9"
+        },
+        "nonvacuity": "At n = 2 the source data gives a(2) = 5, while the A121854 floor is 4. The predecessor k = 1 is admissible and the source gives a(1) = 3.",
+        "preparer": "site-publication-25cd84bd2320d90ec18ab99140fc0ec6e07c5197",
+        "reviewer": "site-review-r4AJ656tQ3mNvHCjbeJvGFwevEIT43qrkPlnpGfRh14",
+        "source_sha256": "27cb9221c4b19cd4a27c5e36105ed951fab404737eba2e28608f798837a958d0",
+        "target_digest": "465ce60f34dd0da5479879bbe4b5b89272f1568bc2bf7fcd97adc54cb9515251"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "25cd84bd2320d90ec18ab99140fc0ec6e07c5197",
         "sha256": "27cb9221c4b19cd4a27c5e36105ed951fab404737eba2e28608f798837a958d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "465ce60f34dd0da5479879bbe4b5b89272f1568bc2bf7fcd97adc54cb9515251"
     }
   }
